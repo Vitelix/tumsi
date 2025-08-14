@@ -1,0 +1,390 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang1033{\fonttbl{\f0\fnil\fcharset0 Calibri;}}
+{\*\generator Riched20 10.0.17763}\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\f0\fs22\lang9 <!DOCTYPE html>\par
+<html lang="en">\par
+<head>\par
+    <meta charset="UTF-8">\par
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\par
+    <title>Your Business Name</title>\par
+    <!-- Favicon and Font -->\par
+    <link rel="icon" href="https://placehold.co/32x32/1e40af/ffffff?text=B" type="image/x-icon">\par
+    <link rel="preconnect" href="https://fonts.googleapis.com">\par
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\par
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">\par
+    <!-- Tailwind CSS -->\par
+    <script src="https://cdn.tailwindcss.com"></script>\par
+    <style>\par
+        body \{\par
+            font-family: 'Inter', sans-serif;\par
+        \}\par
+        /* Custom scrollbar styling for a smoother look */\par
+        ::-webkit-scrollbar \{\par
+            width: 8px;\par
+        \}\par
+        ::-webkit-scrollbar-track \{\par
+            background: #e5e7eb;\par
+        \}\par
+        ::-webkit-scrollbar-thumb \{\par
+            background: #60a5fa;\par
+            border-radius: 10px;\par
+        \}\par
+        ::-webkit-scrollbar-thumb:hover \{\par
+            background: #3b82f6;\par
+        \}\par
+        .animate-fade-in \{\par
+            animation: fadeIn 1s ease-out forwards;\par
+            opacity: 0;\par
+        \}\par
+        .animate-fade-in-delay \{\par
+            animation: fadeIn 1s ease-out 0.5s forwards;\par
+            opacity: 0;\par
+        \}\par
+        @keyframes fadeIn \{\par
+            from \{ opacity: 0; transform: translateY(20px); \}\par
+            to \{ opacity: 1; transform: translateY(0); \}\par
+        \}\par
+    </style>\par
+</head>\par
+<body class="bg-gray-100 text-gray-800">\par
+\par
+    <!-- Header & Navigation -->\par
+    <header class="bg-white shadow-md sticky top-0 z-50">\par
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">\par
+            <a href="#" class="text-2xl font-bold text-blue-700 hover:text-blue-900 transition duration-300">\par
+                Business Logo\par
+            </a>\par
+            <div class="flex items-center space-x-6">\par
+                <div class="hidden md:flex space-x-6">\par
+                    <a href="#services" class="text-gray-600 hover:text-blue-700 font-semibold transition duration-300">Services</a>\par
+                    <a href="#products" class="text-gray-600 hover:text-blue-700 font-semibold transition duration-300">Products</a>\par
+                    <a href="#about" class="text-gray-600 hover:text-blue-700 font-semibold transition duration-300">About Us</a>\par
+                    <a href="#contact" class="text-gray-600 hover:text-blue-700 font-semibold transition duration-300">Contact</a>\par
+                </div>\par
+                <!-- Cart Button -->\par
+                <button id="cart-btn" class="relative text-gray-600 hover:text-blue-700 focus:outline-none transition duration-300">\par
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">\par
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />\par
+                    </svg>\par
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>\par
+                </button>\par
+                <!-- Mobile Menu Button -->\par
+                <button id="mobile-menu-btn" class="md:hidden text-gray-600 hover:text-blue-700 focus:outline-none">\par
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">\par
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />\par
+                    </svg>\par
+                </button>\par
+            </div>\par
+        </nav>\par
+        <!-- Mobile Menu Dropdown -->\par
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg py-2">\par
+            <a href="#services" class="block px-6 py-2 text-gray-600 hover:bg-gray-100 transition duration-300">Services</a>\par
+            <a href="#products" class="block px-6 py-2 text-gray-600 hover:bg-gray-100 transition duration-300">Products</a>\par
+            <a href="#about" class="block px-6 py-2 text-gray-600 hover:bg-gray-100 transition duration-300">About Us</a>\par
+            <a href="#contact" class="block px-6 py-2 text-gray-600 hover:bg-gray-100 transition duration-300">Contact</a>\par
+        </div>\par
+    </header>\par
+\par
+    <!-- Cart Modal -->\par
+    <div id="cart-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden items-center justify-center z-50">\par
+        <div class="bg-white p-8 rounded-xl shadow-lg max-w-lg w-full m-4 relative">\par
+            <button id="close-cart-modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition duration-300">\par
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">\par
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />\par
+                </svg>\par
+            </button>\par
+            <h3 class="text-2xl font-bold mb-6">Your Shopping Cart</h3>\par
+            <div id="cart-items" class="space-y-4 max-h-80 overflow-y-auto pr-2">\par
+                <!-- Cart items will be dynamically added here -->\par
+            </div>\par
+            <div id="empty-cart-message" class="text-center text-gray-500 hidden mt-4">\par
+                Your cart is empty.\par
+            </div>\par
+            <div class="mt-6 pt-4 border-t border-gray-200 flex justify-between items-center">\par
+                <span class="text-xl font-bold">Total:</span>\par
+                <span id="cart-total" class="text-xl font-bold">$0.00</span>\par
+            </div>\par
+            <button id="checkout-btn" class="w-full bg-blue-600 text-white font-bold py-3 mt-6 rounded-full shadow-lg hover:bg-blue-700 transition duration-300">\par
+                Proceed to Checkout\par
+            </button>\par
+        </div>\par
+    </div>\par
+    \par
+    <!-- Hero Section -->\par
+    <section class="bg-blue-600 text-white py-20 px-6 sm:py-32 md:py-40 flex items-center justify-center">\par
+        <div class="container mx-auto text-center">\par
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 animate-fade-in">\par
+                Building Your Business Future\par
+            </h1>\par
+            <p class="text-lg sm:text-xl md:text-2xl mb-8 opacity-90 animate-fade-in-delay">\par
+                Innovative solutions for modern challenges and quality products for everyday life.\par
+            </p>\par
+            <a href="#services" class="bg-white text-blue-600 font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl hover:bg-gray-200 transition-all duration-300 transform hover:-translate-y-1">\par
+                Explore Our Offerings\par
+            </a>\par
+        </div>\par
+    </section>\par
+\par
+    <!-- Services Section -->\par
+    <section id="services" class="py-20 px-6">\par
+        <div class="container mx-auto">\par
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">Our Services</h2>\par
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">\par
+                <!-- Service Card 1 -->\par
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">\par
+                    <div class="text-blue-600 mb-4">\par
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">\par
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />\par
+                        </svg>\par
+                    </div>\par
+                    <h3 class="text-xl font-bold text-center mb-2">Web Development</h3>\par
+                    <p class="text-center text-gray-600">\par
+                        We build modern, responsive, and high-performance websites tailored to your business needs, ensuring a seamless user experience.\par
+                    </p>\par
+                </div>\par
+                <!-- Service Card 2 -->\par
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">\par
+                    <div class="text-blue-600 mb-4">\par
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">\par
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.5 3-9s-1.343-9-3-9m0 18a9 9 0 009-9m-9-9a9 9 0 019 9m9 9v1a3 3 0 01-3 3h-4a3 3 0 01-3-3v-1m-4 0V9a3 3 0 013-3h4a3 3 0 013 3v1" />\par
+                        </svg>\par
+                    </div>\par
+                    <h3 class="text-xl font-bold text-center mb-2">Digital Marketing</h3>\par
+                    <p class="text-center text-gray-600">\par
+                        Our data-driven strategies help you connect with your target audience, boost brand visibility, and achieve your business goals.\par
+                    </p>\par
+                </div>\par
+                <!-- Service Card 3 -->\par
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">\par
+                    <div class="text-blue-600 mb-4">\par
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">\par
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.01 12.01 0 002 12c0 4.411 2.84 8.271 6.83 9.53M12 21V9" />\par
+                        </svg>\par
+                    </div>\par
+                    <h3 class="text-xl font-bold text-center mb-2">SEO Optimization</h3>\par
+                    <p class="text-center text-gray-600">\par
+                        We improve your search engine rankings to drive more organic traffic to your website and increase your online presence.\par
+                    </p>\par
+                </div>\par
+                <!-- Service Card 4 -->\par
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">\par
+                    <div class="text-blue-600 mb-4">\par
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">\par
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18.75a6 6 0 006-6v-1.5a6 6 0 10-12 0v1.5a6 6 0 006 6zm-2-3v-1.5a2 2 0 114 0v1.5m-2 4.5v1.5a2 2 0 10-4 0v-1.5m4 0h-4M12 21v-1.5m-6-4.5a.75.75 0 01-.75-.75V8.25a.75.75 0 01.75-.75h1.5a.75.75 0 01.75.75V15a.75.75 0 01-.75.75H6z" />\par
+                        </svg>\par
+                    </div>\par
+                    <h3 class="text-xl font-bold text-center mb-2">IT Consulting</h3>\par
+                    <p class="text-center text-gray-600">\par
+                        We offer expert advice and strategic planning to help you leverage technology for business growth and operational efficiency.\par
+                    </p>\par
+                </div>\par
+            </div>\par
+        </div>\par
+    </section>\par
+\par
+    <!-- Products Section (New) -->\par
+    <section id="products" class="bg-blue-50 py-20 px-6">\par
+        <div class="container mx-auto">\par
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">Our Products</h2>\par
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">\par
+                <!-- Product Card 1 -->\par
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"\par
+                     data-name="Modern Laptop" data-price="1200.00">\par
+                    <img src="https://placehold.co/600x400/60a5fa/ffffff?text=Product+1" alt="Modern Laptop" class="w-full h-48 object-cover rounded-lg mb-4">\par
+                    <h3 class="text-xl font-bold mb-2">Modern Laptop</h3>\par
+                    <p class="text-gray-600 mb-4">A powerful laptop for all your professional and creative needs.</p>\par
+                    <div class="flex justify-between items-center">\par
+                        <span class="text-2xl font-extrabold text-blue-600">$1200.00</span>\par
+                        <button class="add-to-cart-btn bg-blue-600 text-white font-bold py-2 px-6 rounded-full hover:bg-blue-700 transition duration-300">\par
+                            Add to Cart\par
+                        </button>\par
+                    </div>\par
+                </div>\par
+                <!-- Product Card 2 -->\par
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"\par
+                     data-name="Wireless Mouse" data-price="45.00">\par
+                    <img src="https://placehold.co/600x400/60a5fa/ffffff?text=Product+2" alt="Wireless Mouse" class="w-full h-48 object-cover rounded-lg mb-4">\par
+                    <h3 class="text-xl font-bold mb-2">Wireless Mouse</h3>\par
+                    <p class="text-gray-600 mb-4">Ergonomic design for comfort and precision.</p>\par
+                    <div class="flex justify-between items-center">\par
+                        <span class="text-2xl font-extrabold text-blue-600">$45.00</span>\par
+                        <button class="add-to-cart-btn bg-blue-600 text-white font-bold py-2 px-6 rounded-full hover:bg-blue-700 transition duration-300">\par
+                            Add to Cart\par
+                        </button>\par
+                    </div>\par
+                </div>\par
+                <!-- Product Card 3 -->\par
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"\par
+                     data-name="Mechanical Keyboard" data-price="150.00">\par
+                    <img src="https://placehold.co/600x400/60a5fa/ffffff?text=Product+3" alt="Mechanical Keyboard" class="w-full h-48 object-cover rounded-lg mb-4">\par
+                    <h3 class="text-xl font-bold mb-2">Mechanical Keyboard</h3>\par
+                    <p class="text-gray-600 mb-4">Durable and responsive for a satisfying typing experience.</p>\par
+                    <div class="flex justify-between items-center">\par
+                        <span class="text-2xl font-extrabold text-blue-600">$150.00</span>\par
+                        <button class="add-to-cart-btn bg-blue-600 text-white font-bold py-2 px-6 rounded-full hover:bg-blue-700 transition duration-300">\par
+                            Add to Cart\par
+                        </button>\par
+                    </div>\par
+                </div>\par
+            </div>\par
+        </div>\par
+    </section>\par
+\par
+    <!-- About Us Section -->\par
+    <section id="about" class="bg-white py-20 px-6">\par
+        <div class="container mx-auto">\par
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">About Us</h2>\par
+            <div class="md:flex items-center space-y-6 md:space-y-0 md:space-x-12">\par
+                <div class="md:w-1/2">\par
+                    <img src="https://placehold.co/800x600/60a5fa/ffffff?text=Our+Team" alt="Our Team" class="w-full h-auto rounded-xl shadow-lg">\par
+                </div>\par
+                <div class="md:w-1/2">\par
+                    <h3 class="text-2xl font-bold mb-4">Our Mission</h3>\par
+                    <p class="text-gray-700 leading-relaxed mb-4">\par
+                        We are a passionate team dedicated to providing innovative solutions that help businesses grow and thrive in the digital age. Our mission is to empower our clients with the tools and strategies they need to succeed and to offer high-quality products that meet their professional and personal needs.\par
+                    </p>\par
+                    <p class="text-gray-700 leading-relaxed">\par
+                        With years of experience and a client-focused approach, we believe in building strong, lasting relationships based on trust and mutual success. We are committed to excellence in everything we do, from our services to our products.\par
+                    </p>\par
+                </div>\par
+            </div>\par
+        </div>\par
+    </section>\par
+\par
+    <!-- Contact Section -->\par
+    <section id="contact" class="bg-blue-50 py-20 px-6">\par
+        <div class="container mx-auto">\par
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">Get in Touch</h2>\par
+            <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-lg">\par
+                <form action="#" method="POST">\par
+                    <div class="mb-4">\par
+                        <label for="name" class="block text-gray-700 font-semibold mb-2">Name</label>\par
+                        <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>\par
+                    </div>\par
+                    <div class="mb-4">\par
+                        <label for="email" class="block text-gray-700 font-semibold mb-2">Email</label>\par
+                        <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>\par
+                    </div>\par
+                    <div class="mb-6">\par
+                        <label for="message" class="block text-gray-700 font-semibold mb-2">Message</label>\par
+                        <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>\par
+                    </div>\par
+                    <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-full shadow-lg hover:bg-blue-700 transition duration-300">\par
+                        Send Message\par
+                    </button>\par
+                </form>\par
+            </div>\par
+        </div>\par
+    </section>\par
+\par
+    <!-- Footer -->\par
+    <footer class="bg-gray-800 text-white py-8 px-6">\par
+        <div class="container mx-auto text-center">\par
+            <p>&copy; 2023 Your Business Name. All rights reserved.</p>\par
+        </div>\par
+    </footer>\par
+\par
+    <!-- JavaScript for Mobile Menu & Cart -->\par
+    <script>\par
+        document.addEventListener('DOMContentLoaded', () => \{\par
+            // Mobile Menu Toggle\par
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');\par
+            const mobileMenu = document.getElementById('mobile-menu');\par
+            mobileMenuBtn.addEventListener('click', () => \{\par
+                mobileMenu.classList.toggle('hidden');\par
+            \});\par
+\par
+            // Cart Functionality\par
+            const cartBtn = document.getElementById('cart-btn');\par
+            const cartModal = document.getElementById('cart-modal');\par
+            const closeCartModalBtn = document.getElementById('close-cart-modal');\par
+            const checkoutBtn = document.getElementById('checkout-btn');\par
+            const cartItemsContainer = document.getElementById('cart-items');\par
+            const cartTotalElement = document.getElementById('cart-total');\par
+            const cartCountElement = document.getElementById('cart-count');\par
+            const emptyCartMessage = document.getElementById('empty-cart-message');\par
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');\par
+\par
+            let cart = [];\par
+\par
+            function updateCartUI() \{\par
+                cartItemsContainer.innerHTML = '';\par
+                let total = 0;\par
+                \par
+                if (cart.length === 0) \{\par
+                    emptyCartMessage.classList.remove('hidden');\par
+                    checkoutBtn.disabled = true;\par
+                    checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');\par
+                \} else \{\par
+                    emptyCartMessage.classList.add('hidden');\par
+                    checkoutBtn.disabled = false;\par
+                    checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');\par
+                    \par
+                    cart.forEach(item => \{\par
+                        const itemElement = document.createElement('div');\par
+                        itemElement.className = 'flex justify-between items-center bg-gray-50 p-4 rounded-lg';\par
+                        itemElement.innerHTML = `\par
+                            <span>$\{item.name\}</span>\par
+                            <span class="font-semibold">$$\{item.price.toFixed(2)\}</span>\par
+                        `;\par
+                        cartItemsContainer.appendChild(itemElement);\par
+                        total += item.price;\par
+                    \});\par
+                \}\par
+                \par
+                cartTotalElement.textContent = `$$\{total.toFixed(2)\}`;\par
+                cartCountElement.textContent = cart.length;\par
+            \}\par
+\par
+            addToCartButtons.forEach(button => \{\par
+                button.addEventListener('click', (e) => \{\par
+                    const productCard = e.target.closest('[data-name]');\par
+                    const productName = productCard.dataset.name;\par
+                    const productPrice = parseFloat(productCard.dataset.price);\par
+\par
+                    cart.push(\{ name: productName, price: productPrice \});\par
+                    updateCartUI();\par
+                \});\par
+            \});\par
+\par
+            cartBtn.addEventListener('click', () => \{\par
+                cartModal.classList.toggle('hidden');\par
+                cartModal.classList.toggle('flex');\par
+            \});\par
+\par
+            closeCartModalBtn.addEventListener('click', () => \{\par
+                cartModal.classList.add('hidden');\par
+                cartModal.classList.remove('flex');\par
+            \});\par
+\par
+            checkoutBtn.addEventListener('click', () => \{\par
+                // A real-world application would send this data to a backend server\par
+                // For this example, we will just show a confirmation message\par
+                cart = [];\par
+                updateCartUI();\par
+                \par
+                // Show a simple success message\par
+                const checkoutMessage = document.createElement('div');\par
+                checkoutMessage.className = 'fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50';\par
+                checkoutMessage.innerHTML = `\par
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center m-4">\par
+                        <h3 class="text-2xl font-bold text-green-600 mb-4">Order Confirmed!</h3>\par
+                        <p class="text-gray-700 mb-6">Thank you for your purchase. We will be in touch shortly!</p>\par
+                        <button onclick="this.parentNode.parentNode.remove();" class="bg-blue-600 text-white font-bold py-2 px-6 rounded-full hover:bg-blue-700 transition duration-300">\par
+                            Close\par
+                        </button>\par
+                    </div>\par
+                `;\par
+                document.body.appendChild(checkoutMessage);\par
+                \par
+                // Close the cart modal\par
+                cartModal.classList.add('hidden');\par
+                cartModal.classList.remove('flex');\par
+            \});\par
+\par
+            // Initial UI update\par
+            updateCartUI();\par
+        \});\par
+    </script>\par
+</body>\par
+}
+ 
